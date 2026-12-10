@@ -1,0 +1,198 @@
+:root {
+  /* Official Shift Coastal Brand Palette.
+     --rgb-* hold bare R, G, B channels so translucent tints (rgba(var(--rgb-cyan), 0.3))
+     follow the active theme. Alternate themes override this block via [data-theme]. */
+  --rgb-bg: 2, 8, 13;
+  --rgb-panel: 4, 16, 27;
+  --rgb-cyan: 88, 223, 255;
+  --rgb-ice: 141, 243, 255;
+  --rgb-blue: 23, 126, 184;
+  --rgb-steel: 86, 175, 222;
+  --rgb-line: 150, 230, 235;
+  --rgb-emerald: 62, 224, 138;
+  --rgb-amber: 255, 193, 77;
+  --rgb-alert: 255, 93, 93;
+
+  --bg: #02080d;
+  --bg-deep: #020607;
+  --shift-ink: #03141f;
+  --panel: rgba(var(--rgb-panel), 0.76);
+  --panel-strong: rgba(var(--rgb-panel), 0.9);
+  --panel-border: rgba(var(--rgb-line), 0.18);
+  --panel-border-blue: rgba(var(--rgb-steel), 0.28);
+
+  --text: #ffffff;
+  --text-ice: #edf7ff;
+  --text-soft: rgba(228, 240, 247, 0.84);
+  --muted: rgba(166, 216, 230, 0.68);
+
+  /* Brand & Maritime Tactical Signals */
+  --shift-cyan: #58dfff;
+  --shift-cyan-bright: #8df3ff;
+  --shift-blue: #177eb8;
+  --shift-steel: #56afde;
+  --shift-sky: #76b8e8;
+
+  /* Semantic Console Signals */
+  --neon-cyan: var(--shift-cyan);
+  --neon-blue: var(--shift-blue);
+  --neon-steel: var(--shift-steel);
+  --neon-emerald: #3ee08a;
+  --neon-amber: #ffc14d;
+  --neon-alert: #ff5d5d;
+
+  --font-display: 'Orbitron', system-ui, sans-serif;
+  --font-ui: 'Chakra Petch', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  font-family: var(--font-ui);
+  color-scheme: dark;
+}
+
+/* Synthwave: deep violet night, hot magenta primary, neon cyan secondary.
+   The variable names stay the same ("cyan" is the primary accent role). */
+:root[data-theme='synthwave'] {
+  --rgb-bg: 11, 2, 32;
+  --rgb-panel: 22, 8, 48;
+  --rgb-cyan: 255, 46, 151;
+  --rgb-ice: 255, 154, 213;
+  --rgb-blue: 123, 47, 255;
+  --rgb-steel: 0, 229, 255;
+  --rgb-line: 200, 160, 255;
+  --rgb-emerald: 45, 255, 178;
+  --rgb-amber: 255, 210, 63;
+  --rgb-alert: 255, 90, 60;
+
+  --bg: #0b0220;
+  --bg-deep: #070115;
+  --shift-ink: #1a0b3d;
+
+  --text-ice: #f6ecff;
+  --text-soft: rgba(240, 226, 255, 0.86);
+  --muted: rgba(200, 170, 235, 0.7);
+
+  --shift-cyan: #ff2e97;
+  --shift-cyan-bright: #ff9ad5;
+  --shift-blue: #7b2fff;
+  --shift-steel: #00e5ff;
+  --shift-sky: #b794ff;
+
+  --neon-emerald: #2dffb2;
+  --neon-amber: #ffd23f;
+  --neon-alert: #ff5a3c;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  width: 100%;
+  background:
+    radial-gradient(1100px 600px at 72% 16%, rgba(var(--rgb-cyan), 0.08), transparent 64%),
+    radial-gradient(920px 540px at 18% 58%, rgba(var(--rgb-blue), 0.11), transparent 66%),
+    var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+}
+
+#app {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Custom Shift Coastal scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(var(--rgb-bg), 0.94);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--shift-cyan), var(--shift-blue));
+  border-radius: 6px;
+}
+
+/* Shift Coastal tactical glass card with subtle scanlines & top-left ice sheen */
+.synth-card {
+  position: relative;
+  background:
+    radial-gradient(circle at top left, rgba(var(--rgb-ice), 0.09) 0%, transparent 54%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(var(--rgb-line), 0.025) 0px,
+      rgba(var(--rgb-line), 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(180deg, rgba(var(--rgb-panel), 0.78) 0%, rgba(var(--rgb-panel), 0.82) 100%);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow:
+    0 22px 58px rgba(0, 0, 0, 0.56),
+    0 0 28px rgba(var(--rgb-blue), 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Tactical corner bracket accents in Shift Cyan & Maritime Steel Blue */
+.hud-corners::before,
+.hud-corners::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  transition: border-color 0.25s ease;
+}
+.hud-corners::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--shift-cyan);
+  border-left: 2px solid var(--shift-cyan);
+  border-top-left-radius: 4px;
+}
+.hud-corners::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--shift-steel);
+  border-right: 2px solid var(--shift-steel);
+  border-bottom-right-radius: 4px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+::selection {
+  background: rgba(var(--rgb-cyan), 0.26);
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
