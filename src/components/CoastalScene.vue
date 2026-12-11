@@ -137,6 +137,13 @@ const WATER_EXTENT = 48000
 const EXAGGERATION = 1.95
 const DEFAULT_SEED = 4917
 
+// Terrain is cut exactly at sea level, so the shoreline comes from the clip plane rather
+// than from a depth-buffer contest with the water (which shimmers at low camera angles).
+const SEA_LEVEL_CLIP = [new THREE.Plane(new THREE.Vector3(0, 1, 0), 0)]
+// Fraction of view distance the wireframe grid is drawn toward the camera so its lines
+// sit on top of the terrain fill. polygonOffset cannot do this: it does not apply to lines.
+const GRID_DEPTH_PULL = 0.005
+
 // Hypsometric ramp (trench -> shoreline contour -> crests) comes from the active theme
 function terrainStops() {
   return SCENE.terrain
@@ -865,9 +872,7 @@ function buildArchipelago(seedValue) {
     color: SCENE.silhouette,
     roughness: 0.56,
     metalness: 0.28,
-    polygonOffset: true,
-    polygonOffsetFactor: 1,
-    polygonOffsetUnits: 1
+    clippingPlanes: SEA_LEVEL_CLIP
   })
   const fill = new THREE.Mesh(geo, fillMat)
   fill.scale.y = EXAGGERATION
@@ -881,8 +886,16 @@ function buildArchipelago(seedValue) {
     transparent: true,
     opacity: 0.44,
     blending: THREE.AdditiveBlending,
-    depthWrite: false
+    depthWrite: false,
+    clippingPlanes: SEA_LEVEL_CLIP
   })
+  gridMat.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader.replace(
+      '#include <project_vertex>',
+      `#include <project_vertex>
+      gl_Position = projectionMatrix * vec4( mvPosition.xyz * ${(1 - GRID_DEPTH_PULL).toFixed(4)}, 1.0 );`
+    )
+  }
   const gridMesh = new THREE.Mesh(geo, gridMat)
   gridMesh.scale.y = EXAGGERATION
   g.scene.add(gridMesh)
@@ -964,6 +977,7 @@ function init() {
   renderer.setSize(w, h)
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.toneMappingExposure = 0.95
+  renderer.localClippingEnabled = true
   el.appendChild(renderer.domElement)
   g.renderer = renderer
 
@@ -973,7 +987,7 @@ function init() {
   scene.fog = new THREE.FogExp2(SCENE.fog, 0.00042)
   g.scene = scene
 
-  const camera = new THREE.PerspectiveCamera(52, w / h, 0.5, 60000)
+  const camera = new THREE.PerspectiveCamera(52, w / h, 2, 60000)
   camera.position.copy(g.camCurrentPos)
   g.camera = camera
 
