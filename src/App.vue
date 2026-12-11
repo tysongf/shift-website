@@ -74,7 +74,7 @@
             </div>
 
             <h1 class="hero-title">
-              FULL-STACK COASTAL AUTONOMY.
+              FULL-STACK COASTAL OPERATIONS.
               <span>BUILT AS ONE SYSTEM.</span>
             </h1>
 
